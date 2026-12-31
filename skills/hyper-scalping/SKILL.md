@@ -52,7 +52,7 @@ Use when the user asks about the project's hyper-scalping lessons, screening cri
 
 ## References
 
-- User attachment `Pasted text.txt`: section 4, “Trading strategy knowledge” and “Initial hyper-scalping rules to model”.
+- `ai-core/docs/STRATEGY-SOURCE-NOTES.md` (handover section 4).
 - Existing project guide: `hyperscalp_ar.js` and `hyperscalp_en.js` (15-topic guide content).
 - The standalone canonical video transcript and earlier strategy notes were not available during this implementation; provenance labels must be revised when provided.
 

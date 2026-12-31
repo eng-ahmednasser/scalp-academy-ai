@@ -29,3 +29,28 @@ node ai-core/scripts/validate-skills.mjs
 ```
 
 Pass a different skills directory as the first argument when needed. The command prints every issue and exits nonzero if it finds invalid skills.
+
+To copy the shared skills into a client-specific folder, run one target from the repository root:
+
+```powershell
+node ai-core/scripts/sync-skills.mjs codex
+node ai-core/scripts/sync-skills.mjs opencode
+node ai-core/scripts/sync-skills.mjs claude
+node ai-core/scripts/sync-skills.mjs cursor
+```
+
+Use `all` to create all four target folders. The sync checks source validity, rejects targets outside this repository, refuses symlinks, and never overwrites different existing content. Review the diff before committing copied skills.
+
+## Educational knowledge
+
+Build the source-indexed lesson set after editing the existing curriculum:
+
+```powershell
+node ai-core/scripts/build-knowledge.mjs
+```
+
+This produces `ai-core/knowledge/learning-content.json` from the Arabic/English lesson packs (154 records at current content count). Every record includes a lesson ID, language, source file, and provenance note. The builder executes only the local legacy content scripts in a fresh Node VM context to reuse their existing data definitions; it does not call external services.
+
+`ai-core/src/knowledge.mjs` provides deterministic keyword search and `prepareTutorContext()`. The latter returns matching cited excerpts plus educational constraints for a later model adapter. It does not generate an answer or call a model. The canonical video transcript is not included in the exported knowledge.
+
+For using the generated knowledge in the static site (including `file://`), see `ai-core/docs/SITE-INTEGRATION-GUIDE.md`. The browser adapter is `ai-core/src/knowledge-browser.js`; the site does not load it until its two script tags are added.

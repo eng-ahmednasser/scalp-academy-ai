@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { discoverSkillFiles, REQUIRED_SECTIONS, validateSkill, validateSkillDirectory } from "../src/skill-validation.mjs";
 
 function skillText({ name = "sample-skill", sections = REQUIRED_SECTIONS, emptySection = null } = {}) {
@@ -82,4 +83,12 @@ test("directory validation reports duplicate skill names and missing root", () =
     rmSync(root, { recursive: true, force: true });
   }
   assert.match(validateSkillDirectory(join(root, "missing")).errors[0], /does not exist/);
+});
+
+test("all checked-in skills validate as a complete initial catalog", () => {
+  const skillsDirectory = fileURLToPath(new URL("../../skills/", import.meta.url));
+  const report = validateSkillDirectory(skillsDirectory);
+  assert.equal(report.skills.length, 27);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.skills.flatMap((skill) => skill.errors), []);
 });
