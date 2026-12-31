@@ -57,4 +57,4 @@ See [DECISION-LOG.md](DECISION-LOG.md) for questions that need confirmation. Mos
 
 ## Development since audit
 
-The first isolated core module now exists in the website repository at `ai-core/`: dependency-free ESM calculations plus Node `node:test` coverage. Ten tests pass. It is not yet imported by website screens; existing UI behavior remains unchanged.
+At the time of this first implementation note, the first isolated core module had just been added under `ai-core/`: dependency-free ESM calculations plus Node `node:test` coverage, with 10 tests passing. It was not yet imported by website screens at that point. This is a dated milestone; see the current roadmap for the later integration and test status.

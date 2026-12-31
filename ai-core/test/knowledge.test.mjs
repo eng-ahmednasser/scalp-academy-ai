@@ -75,6 +75,9 @@ test("generated static bundle works with the browser adapter without Node import
   assert.ok(result.length > 0);
   assert.equal(result[0].language, "ar");
   assert.ok(result[0].sourceReference.includes("#"));
+  const crossLanguage = context.ScalpAcademyTutor.search("إدارة المخاطر", { limit: 10 });
+  assert.ok(crossLanguage.some((match) => match.language === "ar"));
+  assert.ok(!crossLanguage.some((match) => match.language === "en"));
   assert.equal(typeof context.ScalpAcademyTutor.prepareContext, "function");
   assert.equal(JSON.stringify(result), JSON.stringify(searchLessons("إدارة المخاطر", { language: "ar", limit: 3 })));
   assert.equal(JSON.stringify(context.ScalpAcademyTutor.prepareContext({ question: "position sizing stop risk", language: "en" })), JSON.stringify(prepareTutorContext({ question: "position sizing stop risk", language: "en" })));

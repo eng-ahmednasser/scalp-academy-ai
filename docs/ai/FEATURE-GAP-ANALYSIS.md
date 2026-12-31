@@ -1,5 +1,7 @@
 # Feature and Gap Analysis
 
+> **Phase 0 baseline snapshot (2026-12-30):** The gaps below describe the initial audit, not the current implementation state. For current status and completed work, see [IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md).
+
 | Area | Existing evidence | Gap against target |
 |---|---|---|
 | Learning | 13 units, 77 lessons, quizzes, Arabic/English content, glossary, FAQ, videos | No server-backed user identity, synchronized progress, or authoring/content validation pipeline found |

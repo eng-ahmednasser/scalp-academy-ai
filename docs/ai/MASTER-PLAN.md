@@ -1,78 +1,39 @@
 # Scalp-Academy AI — Master Plan
 
-**Updated:** 2026-12-30
-**Status:** Local AI foundations, the bilingual tutor search, Codex skill setup, and safe local preview are implemented. The current suite passes 50 tests and all 27 skills validate. Provider, broker, and deployment work remain gated by missing access/context.
+**Updated:** 2026-12-31
+**Repository:** `Scalp-Academy`, branch `develop`
+**Status:** Local educational and AI foundations are implemented and pushed to `origin/develop`. Provider, broker, model-backed tutor, and production deployment work still need owner-supplied access or release context.
 
 ## Objective
 
-Evolve the existing Scalp Academy into a shared educational and market-intelligence platform without rebuilding working features or coupling core calculations to a UI, LLM provider, or broker. Keep all initial strategy rules educational and configurable. Preserve the existing static website and prohibit live order execution.
+Extend the existing bilingual Scalp Academy website with reusable educational and market-intelligence capabilities. Preserve the static site and its existing workflows. Keep AI outputs source-grounded and educational, market integrations read-only until their terms and entitlements are verified, and live order execution disabled.
 
-## Phase 0 findings
+## Current implementation
 
-The website repository at `C:\Users\Dell\Desktop\Projects\Scalp-Academy` is a clean, plain HTML/CSS/JavaScript static app on `develop`, at commit `2313c2663046ea9778141dba32fdc870d79d8752`. The annotated `v0.1.0-baseline` tag peels to this same commit. `origin` points to `git@github.com:eng-ahmednasser/scalp-academy-ai.git`. Both local `main` and `develop` point at the baseline commit.
+- Dependency-free JavaScript modules provide position sizing, risk/reward, spread, exposure, P&L, market-data normalization, a configurable educational screen, SEC filing metadata lookup, policy-gated local tool scaffolding, and bar replay.
+- Twenty-seven portable curriculum skills have structural validation and a sync utility for Codex, OpenCode, Claude Code, and Cursor. Sync copies shared skill files; client discovery behavior has not been verified for every client/version.
+- A generated bilingual index contains 154 sourced lesson records. The website has a local tutor search view that returns lesson excerpts and source references, searches Arabic or English regardless of the interface language, and opens the source lesson. It does not generate model answers or send queries remotely.
+- A local preview server is available with Node.js. The root README documents local site use and Codex skill setup.
+- The current verified suite has 51 Node tests; all 27 skills validate. The knowledge bundle is generated from the existing lesson sources.
 
-The site already has a large bilingual curriculum, practice tools, simulated trading desk, hyper-scalping guide, toolkit, and a client-side stock analyzer. It uses no declared build dependencies and can run from `index.html`; progress is local to browser storage. The trading desk uses synthetic events. Analyzer calls public CNBC endpoints and a Yahoo search path through a public proxy; user-triggered optional AI requests go directly from browser to a selected compatible API. These are not verified licensed market-data/broker services.
+See [IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md) for phase status, constraints, and review closure.
 
-No deployment configuration or CI workflow exists in the website repo. The public Worker URL returned HTTP 200 and an app shell, but the deployed source/commit and release workflow remain unknown. At the original audit, the planned AI workspace and local runtime were absent; planning notes have since been moved into this repo under `docs/ai/`.
+## Dependencies before external integrations
 
-## Target direction
+1. Provide the canonical standalone hyper-scalping transcript/notes if that material should be separately represented. Existing curriculum and handover-derived source notes are already available.
+2. Select a market-data provider and provide entitlement/terms evidence for the intended display and non-display use.
+3. Confirm cPro API documentation and demo permissions before broker integration. No broker adapter or order submission exists.
+4. Choose a model provider and trusted server endpoint before enabling generated tutor answers. Do not place provider credentials in browser code.
+5. Identify the production deployment owner, source branch, and release workflow before promoting `develop` to `main` or changing deployed files. The repository has no checked-in deployment workflow; `main` remains at the `v0.1.0-baseline` commit.
+6. Confirm whether learner sign-in and cross-device progress sync are required. Progress currently remains browser-local.
+7. Supply an authorized historical dataset and simulation acceptance criteria before treating replay results as strategy evidence.
 
-Use a modular monolith with shared domain contracts and deterministic calculation/simulation modules, provider-neutral gateway interfaces, portable Markdown skills, policy-checked agent capabilities, and thin website/local/CLI/MCP adapters. Begin with calculations and educational intelligence; verify licensed data and cPro capabilities before integration. Keep execution demo-only and require per-action human approval; live remains disabled.
+## Architecture direction
 
-## Roadmap
+Keep a modular shared core with explicit data contracts, provenance, configurable rules, and thin website/local/provider adapters. Treat client-side policy helpers as scaffolding, not an authentication boundary. A trusted host must authenticate identity and construct approval context. Consume one-use approvals before execution and require a new approval after a failed or ambiguous attempt. Live execution remains blocked.
 
-1. **Discovery:** completed; deployment ownership, runtime target, account sync, data entitlements, and cPro capabilities remain open.
-2. **Architecture:** confirm boundaries, data flows, permissions, source provenance, and local/hosted responsibilities.
-3. **Core:** deterministic calculators, configuration, policy interfaces, logs, skill validation, and reproducible tests.
-4. **Education:** source-attributed knowledge, tutor and calculator workflows.
-5. **Market intelligence:** authorized gateway, scanner/research/technical capabilities, then order-flow only if licensed.
-6. **Simulation:** replay, transparent assumptions, journal and analytics.
-7. **Integrations and hardening:** local runtime, MCP/CLI, verified cPro demo adapter, security, monitoring, deployment controls.
+## Repository and planning source of truth
 
-## Supporting documents
+The website and AI code, including this plan, live in the `Scalp-Academy` Git repository. `docs/ai/` is the canonical plan directory. `C:\Users\Dell\Desktop\Projects\Scalp-Academy-AI` and `C:\Users\Dell\Desktop\Projects\Scalp-Academy-AI-PLAN.md` are convenience copies, not separate sources of truth.
 
-The current supporting documents are versioned beside this file; see the [AI plan index](README.md):
-
-- `PROJECT-AUDIT.md`
-- `CURRENT-ARCHITECTURE.md`
-- `TARGET-ARCHITECTURE.md`
-- `FEATURE-GAP-ANALYSIS.md`
-- `AGENT-CATALOG.md`
-- `SKILLS-CATALOG.md`
-- `MARKET-DATA-ARCHITECTURE.md`
-- `BROKER-INTEGRATION-PLAN.md`
-- `LOCAL-RUNTIME-ARCHITECTURE.md`
-- `SECURITY-AND-PERMISSIONS.md`
-- `IMPLEMENTATION-ROADMAP.md`
-- `DECISION-LOG.md`
-
-At the end of Phase 0, no website source was edited and no tests were run. The later implementation status below supersedes this dated audit snapshot.
-
-## Current implementation status — 2026-12-30
-
-This status supersedes the earlier development notes below. The active implementation and plan are versioned in this website repository on `develop`, with phased detail in `IMPLEMENTATION-ROADMAP.md`.
-
-- **Implemented and pushed:** deterministic calculations; 27 validated portable skills and client-specific sync tooling; source-indexed bilingual knowledge/search; normalized market-data contracts and configurable screen; read-only SEC filing metadata client; policy/tool-registry scaffold; deterministic bar replay engine; site-use integration guide.
-- **Verified:** the current local suite passes 50 Node tests, all 27 skills validate, and the 154-record knowledge bundle rebuilds. The foundation commit `f0fea5b` is already on `origin/develop`; this follow-up adds the local tutor page, Codex setup, plan consolidation, and preview server.
-- **Not integrated/deployed:** model-backed tutor answers, market provider or broker adapters, production pipeline, hosted accounts or persistence. A local bilingual lesson-search page is now connected to cited curriculum excerpts.
-- **Known boundaries:** canonical transcript absent; market feed entitlements and cPro API/demo support unverified; SEC User-Agent must use the real app/contact identity; replay has no supplied authorized dataset and does not model buying power, borrow, notional caps, or intratrade drawdown; permission context must be authenticated by a trusted host.
-
-The static website search page is connected to local lesson excerpts; no model is called. Deployment remains blocked until its owner/workflow is identified.
-
-## Development update — 2026-12-30
-
-Context check found the existing 15-topic strategy guide in `hyperscalp_ar.js` and `hyperscalp_en.js`; no separate transcript/strategy-notes attachment was available. The project already documents risk, sizing, fees, slippage, and simulated trades, while no shared tested calculation module exists. Phase 2 first slice is now scoped in `docs/IMPLEMENTATION-ROADMAP.md`: dependency-free ESM pure functions and Node built-in tests under `ai-core/` on the existing `develop` branch. This does not alter current website screens or connect to live market/broker services.
-
-First implementation result: `ai-core/src/calculations.mjs` now provides side-aware position sizing, risk/reward, spread, exposure, and net P&L with documented slippage/fee assumptions. `node --test` reports 10 passing tests. The website UI and deployment were not changed.
-
-## Next development slice — portable skills (started)
-
-The next implementation is a provider-neutral Markdown skill contract plus a zero-dependency validator and one sourced `hyper-scalping` example skill. Scope: required metadata/sections, nested directory discovery, actionable validation errors, and automated validator tests. Do not populate the remaining catalog from assumptions; only add more skills when their source material is available.
-
-Portable skill slice complete: `skills/hyper-scalping/SKILL.md`, `ai-core/src/skill-validation.mjs`, `ai-core/scripts/validate-skills.mjs`, and validator tests are in the website repo. The validator checks the documented skill structure and provenance-sensitive example skill. All 16 core and validator tests pass; the real skill CLI validation passes. Remaining skill catalog entries await their sources.
-
-## Remaining work status
-
-The user asked to complete the remaining roadmap. Phase 3 (source-indexed educational knowledge and tutor capability) is now active. Existing lessons and quizzes cover much of the educational material. Provider APIs, licensed feeds, cPro demo permissions, deployment ownership, and the standalone video transcript remain unverified dependencies; implement safe provider-neutral modules while recording these blockers.
-
-Educational knowledge slice: generated 154 bilingual lesson records with source references and provenance, plus deterministic keyword search and tutor-context formatting. Six language/provenance/search tests added (current total 22). Model/UI integration remains deferred until the transcript and caller contract are reviewed.
+See the [AI plan index](README.md) for the audit, architecture, skills, data, broker, runtime, security, and decision documents.

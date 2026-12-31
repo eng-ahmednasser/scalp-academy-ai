@@ -24,11 +24,11 @@
   }
   function search(query, { language, limit = 5 } = {}) {
     if (typeof query !== "string" || !query.trim()) throw new TypeError("query must be a non-empty string");
-    if (language !== "ar" && language !== "en") throw new TypeError('language must be "ar" or "en"');
+    if (language != null && language !== "ar" && language !== "en") throw new TypeError('language must be "ar" or "en" when provided');
     if (!Number.isInteger(limit) || limit < 1 || limit > 10) throw new RangeError("limit must be an integer from 1 to 10");
     const terms = [...new Set(tokenize(query))];
     if (!terms.length) return [];
-    return data.lessons.filter((lesson) => lesson.language === language).map((lesson) => {
+    return data.lessons.filter((lesson) => language == null || lesson.language === language).map((lesson) => {
       const titleTerms = new Set(tokenize(lesson.title));
       const contentTerms = new Set(tokenize(lesson.content));
       const matchedTerms = terms.filter((term) => titleTerms.has(term) || contentTerms.has(term));

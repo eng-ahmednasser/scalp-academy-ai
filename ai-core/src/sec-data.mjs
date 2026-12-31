@@ -48,6 +48,38 @@ export function createSecDataClient({ userAgent, fetchImpl = globalThis.fetch } 
     });
   }
 
+  async function getPotentialDilutionFilings(cik, { limit = 20 } = {}) {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError("limit must be an integer from 1 to 100");
+    const normalizedCik = normalizeCik(cik);
+    const data = await getJson(`${SEC_SUBMISSIONS_URL}${normalizedCik}.json`);
+    const recent = data?.filings?.recent;
+    if (!recent || !Array.isArray(recent.form) || !Array.isArray(recent.accessionNumber) || !Array.isArray(recent.filingDate)) {
+      throw new TypeError("SEC submissions response is missing recent filing arrays");
+    }
+    const cikPath = String(Number(normalizedCik));
+    const rows = [];
+    for (let i = 0; i < recent.form.length; i += 1) {
+      const form = recent.form[i];
+      if (!/^(S-1|S-3|424B\d?)$/i.test(form)) continue;
+      const accessionNumber = recent.accessionNumber[i];
+      const primaryDocument = recent.primaryDocument?.[i] ?? null;
+      const accessionPath = typeof accessionNumber === "string" ? accessionNumber.replace(/-/g, "") : null;
+      rows.push({
+        cik: normalizedCik,
+        form,
+        filedAt: recent.filingDate[i] ?? null,
+        accessionNumber: accessionNumber ?? null,
+        primaryDocument,
+        filingUrl: accessionPath && primaryDocument
+          ? `https://www.sec.gov/Archives/edgar/data/${cikPath}/${accessionPath}/${encodeURIComponent(primaryDocument)}`
+          : null,
+        source: "SEC EDGAR submissions API",
+      });
+      if (rows.length >= limit) break;
+    }
+    return rows;
+  }
+
   return Object.freeze({
     async getSubmissions(cik) {
       const normalizedCik = normalizeCik(cik);
@@ -57,37 +89,28 @@ export function createSecDataClient({ userAgent, fetchImpl = globalThis.fetch } 
       return getJson(SEC_TICKERS_URL);
     },
     async getPotentialDilutionFilings(cik, { limit = 20 } = {}) {
-      if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RangeError("limit must be an integer from 1 to 100");
-      const normalizedCik = normalizeCik(cik);
-      const data = await getJson(`${SEC_SUBMISSIONS_URL}${normalizedCik}.json`);
-      const recent = data?.filings?.recent;
-      if (!recent || !Array.isArray(recent.form) || !Array.isArray(recent.accessionNumber) || !Array.isArray(recent.filingDate)) {
-        throw new TypeError("SEC submissions response is missing recent filing arrays");
-      }
-      const cikPath = String(Number(normalizedCik));
-      const rows = [];
-      for (let i = 0; i < recent.form.length; i += 1) {
-        const form = recent.form[i];
-        if (!/^(S-1|S-3|424B\d?)$/i.test(form)) continue;
-        const accessionNumber = recent.accessionNumber[i];
-        const primaryDocument = recent.primaryDocument?.[i] ?? null;
-        const accessionPath = typeof accessionNumber === "string" ? accessionNumber.replace(/-/g, "") : null;
-        rows.push({
-          cik: normalizedCik,
-          form,
-          filedAt: recent.filingDate[i] ?? null,
-          accessionNumber: accessionNumber ?? null,
-          primaryDocument,
-          filingUrl: accessionPath && primaryDocument
-            ? `https://www.sec.gov/Archives/edgar/data/${cikPath}/${accessionPath}/${encodeURIComponent(primaryDocument)}`
-            : null,
-          source: "SEC EDGAR submissions API",
-        });
-        if (rows.length >= limit) break;
-      }
-      return rows;
+      return getPotentialDilutionFilings(cik, { limit });
+    },
+    async getPotentialDilutionFilingsByTicker(ticker, options = {}) {
+      const normalizedTicker = requiredTicker(ticker);
+      const directory = mapSecTickerDirectory(await getJson(SEC_TICKERS_URL));
+      const company = directory.find((row) => row.ticker === normalizedTicker);
+      if (!company) throw new RangeError(`ticker not found in SEC company directory: ${normalizedTicker}`);
+      return {
+        company,
+        filings: await getPotentialDilutionFilings(company.cik, options),
+        source: "SEC EDGAR submissions API",
+        educationalOnly: true,
+      };
     },
   });
+}
+
+function requiredTicker(value) {
+  if (typeof value !== "string" || !/^[A-Za-z0-9.-]{1,15}$/.test(value.trim())) {
+    throw new TypeError("ticker must be a 1–15 character symbol");
+  }
+  return value.trim().toUpperCase();
 }
 
 export function mapSecTickerDirectory(payload) {

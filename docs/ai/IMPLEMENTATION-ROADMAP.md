@@ -1,8 +1,8 @@
 # Prioritized Implementation Roadmap
 
-**Updated:** 2026-12-30
+**Updated:** 2026-12-31
 **Repository:** `Scalp-Academy`, branch `develop`
-**Status:** Local foundations and bilingual tutor search are implemented. The current suite passes 50 tests and all 27 skills validate. Provider credentials and deployment context remain blocked on owner-supplied information.
+**Status:** Local foundations and bilingual tutor search are implemented. The current suite passes 51 tests and all 27 skills validate. Provider credentials and deployment context remain blocked on owner-supplied information.
 
 ## Phase 0 — Discovery: complete
 
@@ -41,6 +41,15 @@ The cPro research did not surface a public developer API; private API availabili
 
 The deployment source, owner, workflow, and release process were not found in the repository. No production files were changed or deployed. Security review, monitoring, CI, and reproducible deployment must follow after the owner provides that context.
 
+## Review closure
+
+- The site tutor now searches both languages regardless of the interface language and displays cited source excerpts. It remains local retrieval; it does not generate model answers.
+- SEC research has a ticker-to-company-to-potential-filing helper. Results identify registration/offering forms for review and do not establish that securities were issued.
+- Approval IDs are consumed before a handler runs. A failed or timed-out demo action requires a new approval because its external outcome may be ambiguous.
+- The current master plan and decision log no longer describe completed tutor integration or checks as pending. The initial audit and feature-gap analysis remain dated snapshots.
+- Skill sync validates copying and file conflicts; it does not prove that every external client discovers the copied skills. That depends on client/version and should be checked when adopting a specific client.
+- `develop` is pushed. `main` remains at the baseline because the repository does not identify whether `main` drives the public Worker. Merging or pushing it without that release context could change production.
+
 ## Remaining work, in dependency order
 
 1. Supply the canonical transcript and source notes if the skills/knowledge should include transcript-derived material.
@@ -50,4 +59,4 @@ The deployment source, owner, workflow, and release process were not found in th
 
 ## Supporting documents
 
-See this folder for the audit, current and target architecture, feature gaps, agent/skill catalogs, market-data and broker plans, local runtime design, security model, and decision log. The website integration walkthrough is in `Scalp-Academy/ai-core/docs/SITE-INTEGRATION-GUIDE.md`.
+See this folder for the audit, current and target architecture, feature gaps, agent/skill catalogs, market-data and broker plans, local runtime design, security model, and decision log. The website integration walkthrough is in [SITE-INTEGRATION-GUIDE.md](../../ai-core/docs/SITE-INTEGRATION-GUIDE.md).

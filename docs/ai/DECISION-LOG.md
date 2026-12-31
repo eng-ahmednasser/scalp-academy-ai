@@ -9,7 +9,9 @@
 - Keep broker execution out of scope; no live trading and no unverified cPro API assumption.
 - Treat current public market endpoints as unverified for licensing, latency, and production use.
 
-## Questions requiring user input
+## Historical questions from initial discovery
+
+These questions describe the original audit. Current resolutions and remaining dependencies are recorded below.
 
 1. The supplied canonical Arabic transcript and previous strategy notes were not in the repository or attachment provided. Where are those source files?
 2. Should the AI planning workspace be created at `C:\Users\Dell\Desktop\Projects\Scalp-Academy-AI` (currently absent), with its own Git repository, or should planning documents live in the existing website repository?
@@ -19,11 +21,27 @@
 6. What market data subscriptions and cPro demo/API documentation or permissions are available? Confirm before any data/broker integration work.
 7. Should the strategy rules be treated as user-authored educational source only, or do you have validation criteria for simulation research? No profitability assumptions are made.
 
-## Pending verification
+## Current decisions and remaining dependencies
+
+- **Plan location:** Resolved. `docs/ai/` in this website repository is canonical. `C:\Users\Dell\Desktop\Projects\Scalp-Academy-AI` is a convenience mirror, not a second Git repository or source of truth.
+- **First implementation target:** Resolved. The existing static website and its local `ai-core/` modules are the target. Node ESM and built-in tests are in use.
+- **Tutor:** Local bilingual lesson search is integrated into the site. Model-generated answers are not enabled because no model provider, server endpoint, or credentials have been supplied; credentials must not be put in browser code.
+- **Validation:** Current code checks are recorded in `IMPLEMENTATION-ROADMAP.md`; the old “no code tests were run” statement below is part of the dated Phase 0 snapshot, not current status.
+- **Production branch:** `develop` is the implementation branch. `main` still points at `v0.1.0-baseline`; the repo contains no deployment workflow, so promotion could affect an unidentified production release path. Do not merge or push `main` until the deployment owner confirms the source branch and release process.
+
+Still blocked on owner-supplied inputs:
+
+- Canonical standalone hyper-scalping transcript/notes, if they are intended as separate source material.
+- Market-data provider, subscription entitlements, and terms for the intended display/non-display use.
+- cPro API documentation and explicit demo permissions; no broker integration is implemented.
+- Production deployment owner/workflow and whether hosted learner accounts/progress sync are required.
+- Strategy simulation validation criteria and an authorized historical dataset.
+
+## Historical pending verification at the Phase 0 audit
 
 - Cloudflare Worker source, deployed commit, and release mechanism.
 - Browser behavior and accessibility across mobile/desktop beyond README claims.
-- Calculation correctness and edge cases; no code tests were run in this audit.
+- Calculation correctness and edge cases; no code tests were run at the time of this audit.
 - Provider terms/entitlements and actual cPro/IBKR integration capabilities.
 - Dependencies implied by any future runtime or LLM-client skill format.
 

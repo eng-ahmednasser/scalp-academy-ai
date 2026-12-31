@@ -183,8 +183,8 @@ function tutorResultsHTML() {
   const query = ui.tutorQuery.trim();
   if (!query) return '<div class="empty-state">' + T("اكتب سؤالك أو كلمة من الدرس عشان نبحث في المحتوى التعليمي.", "Enter a question or lesson keyword to search the educational content.") + "</div>";
   if (!window.ScalpAcademyTutor || typeof window.ScalpAcademyTutor.search !== "function") return '<div class="empty-state">' + T("فهرس الدروس غير متاح. أعد بناء ملفات المعرفة ثم حدّث الصفحة.", "The lesson index is unavailable. Rebuild the knowledge files, then reload the page.") + "</div>";
-  const matches = window.ScalpAcademyTutor.search(query, { language: ui.lang, limit: 6 });
-  if (!matches.length) return '<div class="empty-state">' + T("ملقيناش درس مطابق. جرّب كلمات أبسط أو بدّل اللغة.", "No matching lesson found. Try simpler keywords or switch languages.") + "</div>";
+  const matches = window.ScalpAcademyTutor.search(query, { limit: 6 });
+  if (!matches.length) return '<div class="empty-state">' + T("ملقيناش درس مطابق. جرّب كلمات أو صياغة مختلفة.", "No matching lesson found. Try different keywords or wording.") + "</div>";
   return matches.map((match) => '<article class="card tutor-result"><div class="tutor-result-meta"><span class="pill soft">' + esc(match.lessonId) + '</span><small>' + esc(match.sourceReference) + '</small></div><h3>' + esc(match.title) + '</h3><p class="tutor-excerpt">' + esc(match.excerpt) + '</p><div class="tutor-result-foot"><span>' + T("كلمات مطابقة: ", "Matched terms: ") + match.matchedTerms.map(esc).join(" · ") + '</span><button class="btn small primary" type="button" data-action="open-lesson" data-module="' + esc(match.moduleId) + '" data-lesson="' + esc(match.lessonId) + '">' + T("افتح الدرس", "Open lesson") + " →</button></div></article>").join("");
 }
 function renderTutor() {

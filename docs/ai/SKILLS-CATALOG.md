@@ -14,7 +14,7 @@ Use provider-neutral Markdown `SKILL.md` files, each with purpose, invocation co
 
 ## Validation
 
-Each skill needs frontmatter/schema checks, required section checks, examples covering missing/stale data, explicit educational framing, and prompt regression cases. Validate that all numeric rules point to configurable engine values and source provenance. Initial source material is not available in the inspected repository; do not present synthesized content as transcript-derived.
+Each skill needs frontmatter/schema checks, required section checks, examples covering missing/stale data, explicit educational framing, and prompt regression cases. Validate that all numeric rules point to configurable engine values and source provenance. Existing curriculum, project handover, and strategy source notes are available and are used by the current catalog. The canonical standalone video transcript and separate prior notes are not available; do not present synthesized content as transcript-derived.
 
 ## Implementation status (2026-12-30)
 

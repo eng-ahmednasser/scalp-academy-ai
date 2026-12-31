@@ -45,6 +45,11 @@ test("tutor view returns cited English lesson excerpts and safely escapes render
   assert.match(arabicHtml, /data-lesson=/);
   assert.match(arabicHtml, /data\.js#|hyperscalp_ar\.js#/);
 
+  context.ui.lang = "en";
+  context.ui.tutorQuery = "إدارة المخاطر";
+  const crossLanguageHtml = vm.runInContext("renderTutor()", context);
+  assert.match(crossLanguageHtml, /data\.js#|hyperscalp_ar\.js#/);
+
   context.window.ScalpAcademyTutor = {
     search: () => [{ lessonId: "m1l1", moduleId: "m1", sourceReference: "<source>", title: "<img src=x>", excerpt: "<script>alert(1)</script>", matchedTerms: ["<risk>"] }],
   };
