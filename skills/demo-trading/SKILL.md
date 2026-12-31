@@ -13,7 +13,7 @@ Use when the learner asks to review a paper-trading workflow or demo ticket befo
 
 ## Inputs
 
-demo mode, simulated ticket, strategy plan, data-delay/entitlement status.
+user-confirmed demo mode, supplied simulated ticket, strategy plan, and stated data-delay/entitlement status.
 
 ## Outputs
 
@@ -21,21 +21,22 @@ Demo-mode practice checklist, data delay, proposed ticket validation, and journa
 
 ## Workflow
 
-1. Confirm demo/paper and feed delay
-2. review ticket fields without submitting
-3. check risk/exit
-4. journal simulated result.
+1. Review the user-provided ticket fields without submitting
+2. check supplied risk/exit fields
+3. state that no broker/feed connection is present
+4. return a practice checklist and optional journal fields.
 
 ## Rules
 
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
-- No live credentials; no automatic execution; demo fills don't prove live quality.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
+- No live credentials; no automatic execution; demo fills don't prove live quality; never claim to verify remote account mode without a connected trusted broker tool.
 
 ## Examples
 
-User tests a hotkey → verify demo mode and review assignment; don't activate it remotely.
+User tests a hotkey → discuss the demo checklist from supplied details; do not activate it remotely.
 
 ## References
 
@@ -48,6 +49,6 @@ User tests a hotkey → verify demo mode and review assignment; don't activate i
 
 ## Validation tests
 
-- Identify demo/live
-- show data delay
+- Identify account mode as user-supplied
+- show data delay if given
 - skill never submits order.

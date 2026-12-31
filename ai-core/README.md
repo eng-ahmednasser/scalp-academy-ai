@@ -53,4 +53,4 @@ This produces `ai-core/knowledge/learning-content.json` from the Arabic/English 
 
 `ai-core/src/knowledge.mjs` provides deterministic keyword search and `prepareTutorContext()`. The latter returns matching cited excerpts plus educational constraints for a later model adapter. It does not generate an answer or call a model. The canonical video transcript is not included in the exported knowledge.
 
-For using the generated knowledge in the static site (including `file://`), see `ai-core/docs/SITE-INTEGRATION-GUIDE.md`. The browser adapter is `ai-core/src/knowledge-browser.js`; the site does not load it until its two script tags are added.
+The site loads the generated knowledge bundle and browser adapter from `index.html`. The **Lesson Tutor / مساعد الدروس** view searches the curriculum locally and opens cited lessons; it does not call an LLM. See `ai-core/docs/SITE-INTEGRATION-GUIDE.md` for the user flow and limitations.

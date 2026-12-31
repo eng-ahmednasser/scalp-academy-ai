@@ -31,6 +31,7 @@ Timestamped book/spread observations, changes if available, feed status, and cor
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Visible walls do not prove intent; never infer spoofing or hidden orders from one snapshot.
 
 ## Examples

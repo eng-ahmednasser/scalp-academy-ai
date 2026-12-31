@@ -31,6 +31,7 @@ Session anchor, source/calculation method, price relationship, and VWAP limitati
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Never treat VWAP as an automatic order; do not blend premarket/regular values without labeling.
 
 ## Examples

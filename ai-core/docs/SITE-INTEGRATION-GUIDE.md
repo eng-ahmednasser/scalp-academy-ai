@@ -19,16 +19,16 @@ This regenerates two files from the website's Arabic/English lesson packs:
 
 The second file contains educational lesson material, not secrets or live market data. Rebuild it after lesson content changes.
 
-## Load it from the site
+## Scripts loaded by the current site
 
-In `index.html`, add the scripts near the end of `<body>` in this order:
+The repository's `index.html` already loads the scripts near the end of `<body>` in this order:
 
 ```html
 <script src="ai-core/knowledge/learning-content.js"></script>
 <script src="ai-core/src/knowledge-browser.js"></script>
 ```
 
-They are not loaded by the current site yet; this is an additive integration step. The app can then search in the browser console or from a new view:
+The current site loads these scripts from `index.html` and exposes the **Lesson Tutor / مساعد الدروس** view in the navigation. You can also search in the browser console:
 
 ```js
 ScalpAcademyTutor.search("position sizing stop risk", {
@@ -49,9 +49,9 @@ ScalpAcademyTutor.prepareContext({
 
 This returns a structured context with lesson excerpts, source references, provenance, and safety instructions. It does **not** call an LLM or send data anywhere. A UI should render titles/excerpts with `textContent` (not `innerHTML`) and show each `sourceReference` as a citation label. Values such as `data.js#m2l2` are source IDs, not website routes; make them clickable only after mapping the lesson ID to the site's existing lesson navigation.
 
-## Suggested UI wiring
+## What the site integration does
 
-Add a dedicated tutor view and navigation entry using the existing `VIEWS`/rendering pattern. On submit, call `prepareContext`, show the top matches and a “no source match” state, and link each match to its lesson ID. Keep the existing lesson/quiz progress model. If a later optional model adapter is added, send only the learner's question and selected lesson excerpts after clear user action; keep provider credentials out of localStorage and do not send broker/account data.
+The local Lesson Tutor view searches the curriculum as the learner types, shows source-cited excerpts and matched terms, and opens the corresponding lesson. It has an explicit no-match state. It uses the existing lesson/quiz progress model and renders search text as escaped text. Search stays in the browser. The current view does not call an LLM or create generated answers. A later model adapter needs a trusted endpoint and clear user action; keep provider credentials out of localStorage and do not send broker/account data.
 
 ## Verify after integration
 
@@ -61,4 +61,4 @@ node ai-core/scripts/validate-skills.mjs
 node --test
 ```
 
-Then open `index.html` directly or the hosted site and confirm `ScalpAcademyTutor` exists in the browser console. The public deployment pipeline has not been verified, so rebuilding these assets does not by itself publish them.
+Then open `index.html` directly or start `node ai-core/scripts/serve-site.mjs` and visit `http://127.0.0.1:8000`. Confirm the Lesson Tutor view opens, Arabic and English searches return citations, and a result opens its lesson. You can also confirm `ScalpAcademyTutor` exists in the browser console. The public deployment pipeline has not been verified, so rebuilding these assets does not by itself publish them.

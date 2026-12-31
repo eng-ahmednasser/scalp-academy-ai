@@ -13,7 +13,7 @@ Use when the learner asks to specify or interpret a reproducible historical stra
 
 ## Inputs
 
-versioned rules/parameters, authorized historical data, time range, fill/cost assumptions.
+versioned rules/parameters, authorized historical OHLCV data, timestamps/timezone, time range, sample size, and fill/cost assumptions.
 
 ## Outputs
 
@@ -21,18 +21,20 @@ Reproducible test specification, assumptions, metrics/sample size, and out-of-sa
 
 ## Workflow
 
-1. Freeze rules
+1. Freeze rules before the test
 2. document source/coverage/timezone/adjustments
-3. define costs/fills/halts
-4. separate validation period
-5. report metrics/sample size.
+3. use lookahead-safe signal timestamps
+4. define costs/fills/halts
+5. separate in-sample tuning, validation, and out-of-sample periods
+6. report sample size and metrics.
 
 ## Rules
 
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
-- Backtests don't guarantee future results; identify survivorship/liquidity limits; disclose tuning/overfit.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
+- Backtests don't guarantee future results; identify survivorship/liquidity limits; disclose tuning/overfit; current replay omits account sizing, borrow availability, partial fills, and intratrade drawdown.
 
 ## Examples
 

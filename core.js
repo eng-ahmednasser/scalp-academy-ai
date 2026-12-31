@@ -31,6 +31,7 @@ const ui = {
   lang: (function () { try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (e) { return "ar"; } })(),
   view: "home", moduleId: null, lesson: null, quiz: null,
   glossary: { q: "", cat: "" },
+  tutorQuery: "",
   videoFilter: "all",
   scanIdx: 0,
   scenario: null,
@@ -429,6 +430,7 @@ const NAV = [
     { view: "home", ar: "الرئيسية", en: "Home", icon: "🏠" },
     { view: "learn", ar: "مسار التعلّم", en: "Learning Path", icon: "📚" },
     { view: "summaries", ar: "دليل الهايبر", en: "Hyper Guide", icon: "⚡" },
+    { view: "tutor", ar: "مساعد الدروس", en: "Lesson Tutor", icon: "🧠" },
     { view: "videos", ar: "دروس الفيديو", en: "Video Lessons", icon: "🎬" },
     { view: "glossary", ar: "المصطلحات", en: "Glossary", icon: "📖" }
   ]},
@@ -468,6 +470,7 @@ function toggleLang() {
   ui.lang = ui.lang === "en" ? "ar" : "en";
   try { localStorage.setItem(LANG_KEY, ui.lang); } catch (e) { /* ignore */ }
   ui.glossary = { q: "", cat: T("الكل", "All") };
+  ui.tutorQuery = "";
   ui.videoFilter = "all";
   $("#modalRoot").innerHTML = ""; document.body.classList.remove("modal-open");
   applyLangAttrs(); applyStaticI18n(); renderNav(); render();

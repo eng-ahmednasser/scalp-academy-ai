@@ -13,7 +13,7 @@ Use when the learner asks to review user-defined trade limits, daily limits, or 
 
 ## Inputs
 
-user-authored risk/trade/daily limits, open exposure, stop plan, account mode.
+user-authored per-trade risk, daily loss limit, maximum trade count, open positions/exposure, planned stop, and demo/live account mode.
 
 ## Outputs
 
@@ -21,21 +21,24 @@ Defined/missing per-trade and daily controls with calculated exposure and caveat
 
 ## Workflow
 
-1. Record limits
-2. check entry/stop/size defined before paper setup
-3. use deterministic arithmetic
-4. identify missing daily stop/trade cap.
+1. List each supplied limit and its current status
+2. calculate only from supplied values
+3. mark missing/stale controls unknown
+4. do not create a default limit
+5. advise pausing the checklist when required controls are missing
+6. identify gap, cost, and open-risk limitations.
 
 ## Rules
 
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Do not recommend personalized risk percent; initial handover rules prohibit margin, overnight holds, and adding to losing positions; do not average down; daily limits cannot prevent gaps.
 
 ## Examples
 
-Per-trade risk exists but no daily stop → identify the missing control without inventing a value.
+Per-trade risk exists but no daily stop → identify the missing control and leave its value unset.
 
 ## References
 
@@ -48,5 +51,6 @@ Per-trade risk exists but no daily stop → identify the missing control without
 ## Validation tests
 
 - User inputs distinct from defaults
-- arithmetic from code
+- missing stays unknown
+- show arithmetic source
 - disclose gaps/costs.

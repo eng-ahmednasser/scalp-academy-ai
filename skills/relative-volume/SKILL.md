@@ -31,6 +31,7 @@ RVOL formula, calculated ratio, baseline period, comparability warning, and conf
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - A high ratio is activity context, not an entry signal; ~5× stays configurable.
 
 ## Examples

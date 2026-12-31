@@ -31,6 +31,7 @@ Separate L2, prints, and volume evidence, aligned/conflicting signals, and label
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Book intent and executed trades differ; a static snapshot cannot confirm absorption; three signals do not guarantee outcome.
 
 ## Examples

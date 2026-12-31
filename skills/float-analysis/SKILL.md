@@ -31,6 +31,7 @@ Float value with units, source/as-of date, comparison to the lesson range, and a
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Low float is a volatility/liquidity risk marker, not a bullish signal; 1–3M is a configurable lesson preference.
 
 ## Examples

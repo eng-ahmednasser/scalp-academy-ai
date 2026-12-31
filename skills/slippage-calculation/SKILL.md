@@ -31,6 +31,7 @@ Observed or assumed per-side slippage and total modeled cost by scenario.
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Simulation is not a forecast of broker fills; don't omit supplied spread/fees; no unverified routing claims.
 
 ## Examples

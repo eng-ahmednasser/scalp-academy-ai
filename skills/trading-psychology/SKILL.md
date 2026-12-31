@@ -31,6 +31,7 @@ Non-clinical reflection, user-authored IF-THEN prompt, and pause/journal options
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - No mental-health diagnosis; never encourage revenge/doubling/trading through distress; no urgency to trade.
 
 ## Examples

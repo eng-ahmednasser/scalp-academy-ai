@@ -13,7 +13,7 @@ Use when the learner asks what a supplied SEC filing says about a possible offer
 
 ## Inputs
 
-issuer/CIK, form, accession/date, official EDGAR URL or supplied filing text.
+issuer/CIK, form, accession/date, official EDGAR URL, and filing text or document supplied by the user.
 
 ## Outputs
 
@@ -22,20 +22,22 @@ Filing identity, date, linked facts, possible-vs-actual issuance distinction, an
 ## Workflow
 
 1. Verify issuer and filing metadata
-2. inspect relevant sections
-3. distinguish capacity from actual terms/sales
-4. summarize sourced facts and unknowns.
+2. the local SEC client retrieves submission metadata and links only
+3. inspect filing language only when actual text/document content is supplied
+4. distinguish capacity from actual terms/sales
+5. summarize sourced facts and unknowns.
 
 ## Rules
 
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
-- S-1/S-3/424B labels alone do not prove shares were sold; no legal or price-impact conclusions.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
+- S-1/S-3/424B labels alone do not prove shares were sold; metadata lookup does not read or interpret filing documents; no legal or price-impact conclusions.
 
 ## Examples
 
-A shelf filing is found → explain it registers possible future offerings and check later supplements for actual terms.
+A shelf filing is found → state that metadata alone cannot tell whether shares were sold; request the filing text to review actual terms.
 
 ## References
 
@@ -48,4 +50,4 @@ A shelf filing is found → explain it registers possible future offerings and c
 
 - Capture issuer/form/date
 - distinguish authorization vs issuance
-- cite official filing.
+- cite actual supplied filing text for document claims.

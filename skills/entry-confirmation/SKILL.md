@@ -31,7 +31,8 @@ Chart, Level 2, and tape/volume checklist marked present/missing/stale/conflicti
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
-- Never provide entry permission or execute; confirmation is not proof; do not fabricate a source.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
+- Never provide entry permission or execute; confirmation is not proof; do not fabricate a source; no feed or broker tool is wired, so never claim to observe live state or submit an entry.
 
 ## Examples
 

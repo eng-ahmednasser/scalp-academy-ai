@@ -31,6 +31,7 @@ Sourced halt/reopen timeline, observed post-halt data, gaps, and execution-risk 
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Never auto-enter after reopen; stops may gap; never guess halt reason/time.
 
 ## Examples

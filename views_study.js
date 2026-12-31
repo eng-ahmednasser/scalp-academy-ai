@@ -176,6 +176,24 @@ function renderLearn() {
   return intro + cards;
 }
 
+/* =========================================================
+   LOCAL SOURCE-CITED LESSON TUTOR
+   ========================================================= */
+function tutorResultsHTML() {
+  const query = ui.tutorQuery.trim();
+  if (!query) return '<div class="empty-state">' + T("اكتب سؤالك أو كلمة من الدرس عشان نبحث في المحتوى التعليمي.", "Enter a question or lesson keyword to search the educational content.") + "</div>";
+  if (!window.ScalpAcademyTutor || typeof window.ScalpAcademyTutor.search !== "function") return '<div class="empty-state">' + T("فهرس الدروس غير متاح. أعد بناء ملفات المعرفة ثم حدّث الصفحة.", "The lesson index is unavailable. Rebuild the knowledge files, then reload the page.") + "</div>";
+  const matches = window.ScalpAcademyTutor.search(query, { language: ui.lang, limit: 6 });
+  if (!matches.length) return '<div class="empty-state">' + T("ملقيناش درس مطابق. جرّب كلمات أبسط أو بدّل اللغة.", "No matching lesson found. Try simpler keywords or switch languages.") + "</div>";
+  return matches.map((match) => '<article class="card tutor-result"><div class="tutor-result-meta"><span class="pill soft">' + esc(match.lessonId) + '</span><small>' + esc(match.sourceReference) + '</small></div><h3>' + esc(match.title) + '</h3><p class="tutor-excerpt">' + esc(match.excerpt) + '</p><div class="tutor-result-foot"><span>' + T("كلمات مطابقة: ", "Matched terms: ") + match.matchedTerms.map(esc).join(" · ") + '</span><button class="btn small primary" type="button" data-action="open-lesson" data-module="' + esc(match.moduleId) + '" data-lesson="' + esc(match.lessonId) + '">' + T("افتح الدرس", "Open lesson") + " →</button></div></article>").join("");
+}
+function renderTutor() {
+  return '<section class="page-head"><div><span class="pill soft">🧠 ' + T("مساعد الدروس", "Lesson Tutor") + '</span><h1>' + T("ابحث في دروس الأكاديمية", "Search the Academy lessons") + '</h1><p>' + T("اكتب سؤالك بالعربي أو الإنجليزي. هنرجعلك مقتطفات من الدروس مع مصدرها عشان تفتح الدرس وتراجعه.", "Search in Arabic or English. You’ll get cited lesson excerpts so you can open and review the source lesson.") + "</p></div></section>" +
+    '<div class="callout info"><div class="callout-title">' + T("بحث تعليمي محلي", "Local educational search") + '</div><p>' + T("النتائج مقتطفات من المنهج وليست إجابة مولّدة. لا يتم إرسال سؤالك إلى أي خدمة خارجية، ولا توجد واجهة محادثة أو اتصال بوسيط.", "Results are excerpts from the curriculum, not generated answers. Your question is not sent to an external service; there is no chat model or broker connection.") + "</p></div>" +
+    '<label class="search-box tutor-search"><span>🔍</span><input id="tutorSearch" type="search" autocomplete="off" placeholder="' + T("مثال: حجم الصفقة والوقف", "Example: position size and stop") + '" value="' + esc(ui.tutorQuery) + '" aria-label="' + T("ابحث في الدروس", "Search lessons") + '"></label>' +
+    '<section class="tutor-results" id="tutorResults" aria-live="polite">' + tutorResultsHTML() + "</section>";
+}
+
 function renderModule() {
   const mods = getModules(); const mod = getModule(ui.moduleId) || mods[0];
   const done = moduleProgress(mod); const p = Math.round((done / mod.lessons.length) * 100);

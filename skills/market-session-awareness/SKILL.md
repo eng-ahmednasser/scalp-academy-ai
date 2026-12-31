@@ -31,6 +31,7 @@ New York session label, timezone conversion, configured window, and calendar unc
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Use the handover's 8:00–10:30 ET preferred window and skip the first 2–3 minutes after the open only as configurable defaults; beginners are advised to avoid premarket before 7:00 ET; never use fixed Cairo offset across DST.
 
 ## Examples

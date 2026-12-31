@@ -31,6 +31,7 @@ Structured proposed journal record with plan, fills, evidence, adherence, and mi
 - Educational only; do not make a buy/sell recommendation.
 - Use supplied/cited data and report missing, stale, or conflicting evidence.
 - Do not claim the method or threshold is independently validated.
+- Use a deterministic helper only when the caller exposes it; otherwise show the formula and inputs transparently without claiming a tool was invoked.
 - Never fabricate fills/screenshots; don't store credentials; profit doesn't prove rule adherence.
 
 ## Examples

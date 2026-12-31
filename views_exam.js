@@ -30,6 +30,7 @@ function renderExam() {
 const VIEWS = {
   home: { title: () => T("الرئيسية", "Home"), render: renderHome, init: () => { clockTimer = setInterval(updateClockUI, 20000); } },
   learn: { title: () => T("مسار التعلّم", "Learning Path"), render: renderLearn },
+  tutor: { title: () => T("مساعد الدروس", "Lesson Tutor"), render: renderTutor },
   summaries: { title: () => T("دليل الهايبر سكالبينج", "Hyper Scalping Guide"), render: renderSummaries },
   module: { title: () => T("الوحدة", "Module"), render: renderModule },
   videos: { title: () => T("دروس الفيديو", "Video Lessons"), render: renderVideos },
@@ -222,6 +223,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const t = e.target; const id = t.id;
   if (id === "glossarySearch") { ui.glossary.q = t.value; updateGlossaryGrid(); return; }
+  if (id === "tutorSearch") { ui.tutorQuery = t.value; const results = $("#tutorResults"); if (results) results.innerHTML = tutorResultsHTML(); return; }
   if (["rkAcc", "rkPct", "rkEntry", "rkStop", "rkTarget", "rkDaily"].includes(id)) { calcRisk(); return; }
   if (["labWin", "labWinR", "labLossR", "labRisk", "labN", "labRuin", "labAcc"].includes(id)) { calcLab(); return; }
   if (["boShares", "boEntry", "boStop", "boTarget"].includes(id)) { updateBracketOutput(); return; }
