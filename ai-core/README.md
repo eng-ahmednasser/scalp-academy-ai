@@ -29,4 +29,3 @@ node ai-core/scripts/validate-skills.mjs
 ```
 
 Pass a different skills directory as the first argument when needed. The command prints every issue and exits nonzero if it finds invalid skills.
-

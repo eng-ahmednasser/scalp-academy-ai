@@ -44,10 +44,10 @@ Use when the user asks about the project's hyper-scalping lessons, screening cri
 
 ## Examples
 
-**User:** “What does the 5× RVOL filter mean in this framework?”  
+**User:** “What does the 5× RVOL filter mean in this framework?”
 **Answer shape:** “The handover uses current volume around five times average volume as an educational screening threshold. RVOL compares current activity with a baseline; it does not by itself establish a catalyst, liquidity, or an entry. The threshold is configurable and should not be read as a validated prediction.”
 
-**User:** “Ticker X meets price and float filters. Should I buy?”  
+**User:** “Ticker X meets price and float filters. Should I buy?”
 **Answer shape:** “Those two supplied values cover only part of the educational screen. I would need current volume/RVOL, spread, catalyst evidence, relevant levels, and the setup's confirmation context to review the checklist. Even then, I can explain the framework and its gaps, not tell you to buy.”
 
 ## References
@@ -63,4 +63,3 @@ Use when the user asks about the project's hyper-scalping lessons, screening cri
 - For an incomplete symbol screen, enumerate missing inputs and avoid a buy/sell verdict.
 - For order-flow claims about hidden liquidity, label them as hypotheses.
 - If asked for arithmetic, state units and assumptions and use the deterministic calculation module.
-
